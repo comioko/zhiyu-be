@@ -1,10 +1,14 @@
 server:
   port: 8080
 
-
 spring:
   application:
     name: zhiyu
+
+jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml
@@ -12,8 +16,22 @@ mybatis:
   configuration:
     map-underscore-to-camel-case: true
 
+
 management:
   endpoints:
     web:
       exposure:
-        include: health
+        include: health,info
+
+logging:
+  level:
+    root: INFO
+    github.comioko: DEBUG
+
+
+auth:
+  jwt:
+    issuer: zhiyu
+    secret: ${AUTH_JWT_SECRET:change-this-to-a-very-long-secret-key-at-least-32-bytes}
+    access-token-ttl: 15m
+    refresh-token-ttl: 7d
